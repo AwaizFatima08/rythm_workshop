@@ -89,5 +89,6 @@
       "bin": "yellow",
       "image": "items/duck_yellow.png"
     }
-  ]
+  ],
+  "sticker": "items/ball_yellow.png"
 }

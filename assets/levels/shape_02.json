@@ -89,5 +89,6 @@
       "bin": "triangle",
       "image": "items/shape_triangle_green.png"
     }
-  ]
+  ],
+  "sticker": "items/shape_square_green.png"
 }

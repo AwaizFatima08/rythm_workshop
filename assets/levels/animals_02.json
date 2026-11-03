@@ -1,0 +1,59 @@
+{
+  "id": "animals_02",
+  "index": 22,
+  "world": 6,
+  "sortBy": "category",
+  "music": "bgm_garden.ogg",
+  "bpm": 75,
+  "beltSpeed": 80,
+  "practiceTaps": false,
+  "voicePrompt": "vo_prompt_animals",
+  "spawnEveryBeats": 4,
+  "maxOnBelt": 3,
+  "itemCount": 10,
+  "bins": [
+    {
+      "id": "land",
+      "symbol": "hill",
+      "image": "bins/bin_land.png"
+    },
+    {
+      "id": "sky",
+      "symbol": "cloud",
+      "image": "bins/bin_sky.png"
+    }
+  ],
+  "items": [
+    {
+      "id": "cow",
+      "bin": "land",
+      "image": "items/cow.png"
+    },
+    {
+      "id": "cat",
+      "bin": "land",
+      "image": "items/cat.png"
+    },
+    {
+      "id": "goat",
+      "bin": "land",
+      "image": "items/goat.png"
+    },
+    {
+      "id": "bird",
+      "bin": "sky",
+      "image": "items/bird.png"
+    },
+    {
+      "id": "butterfly",
+      "bin": "sky",
+      "image": "items/butterfly.png"
+    },
+    {
+      "id": "bee",
+      "bin": "sky",
+      "image": "items/bee.png"
+    }
+  ],
+  "sticker": "items/bird.png"
+}

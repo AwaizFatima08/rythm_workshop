@@ -12,7 +12,7 @@ void main() {
   ];
 
   for (final s in screens) {
-    for (final (bins, pattern) in [(2, false), (3, false), (1, true)]) {
+    for (final (bins, pattern) in [(2, false), (3, false), (4, false), (1, true)]) {
       test('${s.width.toInt()}x${s.height.toInt()} with ${pattern ? 'pattern shelf' : '$bins bins'}', () {
         final l = WorkshopLayout(s, binCount: bins, pattern: pattern);
         final screen = Offset.zero & s;
@@ -24,11 +24,22 @@ void main() {
         expect(l.beltRect.top, greaterThanOrEqualTo(l.pauseRect.bottom));
         expect(l.beltRect.center.dy, lessThan(s.height / 2));
         expect(l.targets, hasLength(bins));
-        final all = [...l.targets, l.pipRect];
-        for (final r in all) {
+        // With four bins Pip stands in the top bar instead of the bin row.
+        final pipInBar = bins >= 4;
+        final all = [...l.targets, if (!pipInBar) l.pipRect];
+        for (final r in [...all, l.pipRect]) {
           expect(screen.contains(r.topLeft) && screen.contains(r.bottomRight - const Offset(0.01, 0.01)), isTrue,
               reason: 'off screen: $r');
+        }
+        for (final r in all) {
           expect(r.top, greaterThan(l.beltRect.bottom), reason: 'overlaps belt: $r');
+        }
+        if (pipInBar) {
+          expect(l.pipRect.bottom, lessThanOrEqualTo(l.beltRect.top + 12), reason: 'Pip stays in the top bar');
+          for (final other in [l.pauseRect, l.miloRect, l.starsRect]) {
+            expect(l.pipRect.overlaps(other), isFalse, reason: 'Pip ${l.pipRect} overlaps $other');
+          }
+          expect(l.pipRect.height, greaterThanOrEqualTo(60), reason: 'Pip still visible');
         }
         for (var i = 0; i < all.length; i++) {
           for (var j = i + 1; j < all.length; j++) {

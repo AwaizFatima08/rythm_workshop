@@ -69,5 +69,6 @@
     "circle",
     "circle",
     "square"
-  ]
+  ],
+  "sticker": "items/shape_circle_yellow.png"
 }

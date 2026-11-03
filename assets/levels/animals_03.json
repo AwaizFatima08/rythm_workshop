@@ -1,0 +1,79 @@
+{
+  "id": "animals_03",
+  "index": 23,
+  "world": 6,
+  "sortBy": "category",
+  "music": "bgm_workshop_01.ogg",
+  "bpm": 80,
+  "beltSpeed": 85,
+  "practiceTaps": false,
+  "voicePrompt": "vo_prompt_animals",
+  "spawnEveryBeats": 4,
+  "maxOnBelt": 3,
+  "itemCount": 12,
+  "bins": [
+    {
+      "id": "land",
+      "symbol": "hill",
+      "image": "bins/bin_land.png"
+    },
+    {
+      "id": "water",
+      "symbol": "waves",
+      "image": "bins/bin_water.png"
+    },
+    {
+      "id": "sky",
+      "symbol": "cloud",
+      "image": "bins/bin_sky.png"
+    }
+  ],
+  "items": [
+    {
+      "id": "cow",
+      "bin": "land",
+      "image": "items/cow.png"
+    },
+    {
+      "id": "cat",
+      "bin": "land",
+      "image": "items/cat.png"
+    },
+    {
+      "id": "goat",
+      "bin": "land",
+      "image": "items/goat.png"
+    },
+    {
+      "id": "fish",
+      "bin": "water",
+      "image": "items/fish.png"
+    },
+    {
+      "id": "crab",
+      "bin": "water",
+      "image": "items/crab.png"
+    },
+    {
+      "id": "octopus",
+      "bin": "water",
+      "image": "items/octopus.png"
+    },
+    {
+      "id": "bird",
+      "bin": "sky",
+      "image": "items/bird.png"
+    },
+    {
+      "id": "butterfly",
+      "bin": "sky",
+      "image": "items/butterfly.png"
+    },
+    {
+      "id": "bee",
+      "bin": "sky",
+      "image": "items/bee.png"
+    }
+  ],
+  "sticker": "items/octopus.png"
+}

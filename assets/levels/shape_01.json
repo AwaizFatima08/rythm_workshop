@@ -64,5 +64,6 @@
       "bin": "square",
       "image": "items/shape_square_green.png"
     }
-  ]
+  ],
+  "sticker": "items/shape_circle_red.png"
 }

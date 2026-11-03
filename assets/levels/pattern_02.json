@@ -68,5 +68,6 @@
   "pattern": [
     "red",
     "blue"
-  ]
+  ],
+  "sticker": "items/block_red.png"
 }

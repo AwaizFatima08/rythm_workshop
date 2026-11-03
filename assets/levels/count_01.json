@@ -54,5 +54,6 @@
       "bin": "two",
       "image": "items/count_car_2.png"
     }
-  ]
+  ],
+  "sticker": "items/count_duck_1.png"
 }

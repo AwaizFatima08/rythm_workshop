@@ -39,12 +39,13 @@ Everything to paste into Play Console for the first release. Publisher: **HomiLa
 > • Every colour also has a shape (red ●, blue ■, yellow ★), so colour-blind children can play too.
 >
 > What children practise
-> • Sorting by colour, size, shape and meaning (fruit or vegetable)
+> • Sorting by colour, size, shape and meaning (fruit or vegetable, where animals live, how vehicles travel, hot and cold, day and night, how instruments are played)
+> • Counting from one to five
 > • Spotting and continuing a simple pattern
 > • Feeling a steady beat
 > • Careful finger control
 >
-> 18 levels in 5 worlds, all open from the start. English and Urdu voice.
+> 32 levels in 9 worlds, all open from the start, and a sticker album that fills up as your child plays. English and Urdu voice.
 >
 > For parents
 > • Works fully offline, with no internet permission at all.
@@ -94,6 +95,14 @@ Everything to paste into Play Console for the first release. Publisher: **HomiLa
 - Target SDK 36, min SDK 24. Release APK/AAB has **no INTERNET permission** (checked with `aapt2 dump permissions`).
 - Upload key: `.secrets/rhythm-workshop-upload.keystore` (alias `upload`); passwords in `.secrets/rhythm-workshop-upload-keystore-credentials.txt`. Both are in the local and Drive backups, never in GitHub. Upload certificate SHA-1 `1F:3D:8C:93:FD:6C:50:B6:B8:F2:40:EB:CF:68:77:EF:2B:D4:39:1C`.
 
+
+## Release notes — v1.2.0 (versionCode 3)
+
+```
+Four new worlds: Animal Friends, Things That Go, Opposites and Music Makers.
+Counting now goes up to five, and a new sticker album fills up as levels are
+finished. Two new songs. 32 levels in 9 worlds.
+```
 
 ## Release notes — v1.1.0 (versionCode 2)
 

@@ -1,0 +1,59 @@
+{
+  "id": "opposites_01",
+  "index": 27,
+  "world": 8,
+  "sortBy": "category",
+  "music": "bgm_calm.ogg",
+  "bpm": 70,
+  "beltSpeed": 75,
+  "practiceTaps": false,
+  "voicePrompt": "vo_prompt_hotcold",
+  "spawnEveryBeats": 4,
+  "maxOnBelt": 2,
+  "itemCount": 10,
+  "bins": [
+    {
+      "id": "hot",
+      "symbol": "flame",
+      "image": "bins/bin_hot.png"
+    },
+    {
+      "id": "cold",
+      "symbol": "snowflake",
+      "image": "bins/bin_cold.png"
+    }
+  ],
+  "items": [
+    {
+      "id": "teacup",
+      "bin": "hot",
+      "image": "items/teacup.png"
+    },
+    {
+      "id": "soup",
+      "bin": "hot",
+      "image": "items/soup.png"
+    },
+    {
+      "id": "campfire",
+      "bin": "hot",
+      "image": "items/campfire.png"
+    },
+    {
+      "id": "icecream",
+      "bin": "cold",
+      "image": "items/icecream.png"
+    },
+    {
+      "id": "snowman",
+      "bin": "cold",
+      "image": "items/snowman.png"
+    },
+    {
+      "id": "icecubes",
+      "bin": "cold",
+      "image": "items/icecubes.png"
+    }
+  ],
+  "sticker": "items/icecream.png"
+}

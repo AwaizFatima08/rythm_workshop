@@ -8,6 +8,7 @@ import '../widgets/buttons.dart';
 import '../widgets/parental_gate.dart';
 import 'common.dart';
 import 'parent_settings_screen.dart';
+import 'sticker_album_screen.dart';
 import 'world_picker_screen.dart';
 
 /// One huge Play button with Pip waving. The faded gear needs a long-press
@@ -73,6 +74,19 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                 ],
+              ),
+            ),
+            // The sticker album: a picture book of every finished level.
+            Positioned(
+              right: 20,
+              bottom: 16,
+              child: PictureButton(
+                key: const ValueKey('album'),
+                size: (h * 0.24).clamp(80, 120),
+                color: Palette.amber,
+                semanticLabel: 'Sticker album',
+                onTap: () => Navigator.of(context).push(fadeRoute(const StickerAlbumScreen())),
+                child: Icon(Icons.auto_stories_rounded, color: Colors.white, size: (h * 0.15).clamp(48, 72)),
               ),
             ),
             Positioned(

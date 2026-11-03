@@ -49,6 +49,7 @@ class Level {
     required this.bins,
     required this.items,
     this.pattern = const [],
+    this.stickerImage,
   });
 
   factory Level.fromJson(Map<String, dynamic> j) => Level(
@@ -67,6 +68,7 @@ class Level {
         bins: [for (final b in j['bins'] as List) BinDef.fromJson(b as Map<String, dynamic>)],
         items: [for (final i in j['items'] as List) ItemDef.fromJson(i as Map<String, dynamic>)],
         pattern: [for (final p in (j['pattern'] as List?) ?? const []) p as String],
+        stickerImage: j['sticker'] as String?,
       );
 
   final String id;
@@ -88,6 +90,11 @@ class Level {
 
   /// For pattern levels: the repeating bin sequence (e.g. fruit, veg).
   final List<String> pattern;
+
+  final String? stickerImage;
+
+  /// Picture earned for the sticker album when the level is finished.
+  String get sticker => stickerImage ?? items.first.image;
 
   bool get isPattern => pattern.isNotEmpty;
 

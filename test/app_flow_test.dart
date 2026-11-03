@@ -9,6 +9,7 @@ import 'package:rhythm_workshop/screens/home_screen.dart';
 import 'package:rhythm_workshop/screens/level_picker_screen.dart';
 import 'package:rhythm_workshop/screens/parent_settings_screen.dart';
 import 'package:rhythm_workshop/screens/reward_screen.dart';
+import 'package:rhythm_workshop/screens/sticker_album_screen.dart';
 import 'package:rhythm_workshop/screens/world_picker_screen.dart';
 import 'package:rhythm_workshop/settings/game_settings.dart';
 import 'package:rhythm_workshop/widgets/keep_awake.dart';
@@ -49,6 +50,8 @@ void main() {
         const LevelPickerScreen(world: 4),
         RewardScreen(result: LevelResult(level: level, notes: const [0, 1, 2])),
         const ParentSettingsScreen(),
+        const StickerAlbumScreen(),
+        const LevelPickerScreen(world: 8),
       ]) {
         await pumpApp(tester, home: home, size: size);
         await settle(tester);
@@ -70,11 +73,15 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('play')));
     await settle(tester);
     expect(find.byType(WorldPickerScreen), findsOneWidget);
-    for (var w = 1; w <= 4; w++) {
+    // Nine worlds in a swipeable row: every card can be reached and stays full size.
+    final worldRow = find.descendant(of: find.byKey(const ValueKey('world-list')), matching: find.byType(Scrollable));
+    for (var w = 1; w <= 9; w++) {
+      await tester.scrollUntilVisible(find.byKey(ValueKey('world-$w')), 200, scrollable: worldRow);
       final box = tester.getSize(find.byKey(ValueKey('world-$w')));
-      expect(box.height, greaterThanOrEqualTo(160), reason: 'world cards 160 dp tall');
+      expect(box.height, greaterThanOrEqualTo(160), reason: 'world $w card 160 dp tall');
     }
-
+    await tester.scrollUntilVisible(find.byKey(const ValueKey('world-4')), -200, scrollable: worldRow);
+    await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(find.byKey(const ValueKey('world-4')));
     await settle(tester);
     expect(find.byType(LevelPickerScreen), findsOneWidget);
@@ -181,6 +188,42 @@ void main() {
     expect(s.settings.calmMode, isTrue);
     await tester.scrollUntilVisible(find.textContaining('collects no personal information'), 200);
     expect(find.textContaining('collects no personal information'), findsOneWidget);
+  });
+
+  testWidgets('sticker album: finished levels show their sticker, the rest wait; opened from Home', (tester) async {
+    SharedPreferences.setMockInitialValues({'stars.colour_01': 3, 'stars.music_03': 3});
+    final settings = await GameSettings.load();
+    tester.view.physicalSize = const Size(800, 360);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final services = AppServices(settings: settings, audio: ManualClockAudio());
+    await tester.runAsync(services.levels.load);
+    await tester.pumpWidget(RhythmWorkshopApp(services: services, home: const HomeScreen()));
+    await settle(tester);
+    await tester.tap(find.byKey(const ValueKey('album')));
+    await settle(tester);
+    expect(find.byType(StickerAlbumScreen), findsOneWidget);
+
+    Sticker sticker(String id) => tester.widget<Sticker>(find.byKey(ValueKey('sticker-$id')));
+    expect(sticker('colour_01').earned, isTrue);
+    expect(sticker('colour_02').earned, isFalse);
+
+    final audio = services.audio as ManualClockAudio;
+    final before = audio.log.length;
+    await tester.tap(find.byKey(const ValueKey('sticker-colour_02')));
+    await tester.pump();
+    expect(audio.log.length, before, reason: 'a sticker still to earn does nothing');
+    await tester.tap(find.byKey(const ValueKey('sticker-colour_01')));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(audio.log.last, startsWith('chime:'), reason: 'an earned sticker wiggles and chimes');
+
+    // The last world's row is reachable by scrolling, and its finished sticker shows.
+    final albumList = find.descendant(of: find.byKey(const ValueKey('album-list')), matching: find.byType(Scrollable));
+    await tester.scrollUntilVisible(find.byKey(const ValueKey('sticker-music_03')), 200, scrollable: albumList);
+    expect(sticker('music_03').earned, isTrue);
+    expect(sticker('music_01').earned, isFalse);
+    expect(find.byType(Sticker), findsWidgets);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('finished levels show stars on the pickers', (tester) async {

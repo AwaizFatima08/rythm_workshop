@@ -28,11 +28,15 @@ class WorkshopLayout {
     final rowBottom = size.height - 8;
     final available = size.width - 2 * margin;
     var binW = 200 * scale, binH = 160 * scale, gap = 48 * scale, pipW = 110 * scale;
+    // With four bins the row needs the whole width, so Pip moves up into the top bar.
+    final pipInBar = !pattern && binCount >= 4;
     final needed = pattern
         ? pipW + gap + 520 * scale
         : binCount == 2
             ? 2 * binW + 2 * gap + pipW
-            : pipW + gap + binCount * binW + (binCount - 1) * gap;
+            : pipInBar
+                ? binCount * binW + (binCount - 1) * gap
+                : pipW + gap + binCount * binW + (binCount - 1) * gap;
     final fit = min(1.0, min(available / needed, (rowBottom - rowTop) / binH));
     binW *= fit;
     binH *= fit;
@@ -52,6 +56,14 @@ class WorkshopLayout {
       targets.add(Rect.fromLTWH(left, rowY, binW, binH));
       pipRect = Rect.fromLTWH(left + binW + gap, rowBottom - pipH, pipW, pipH);
       targets.add(Rect.fromLTWH(pipRect.right + gap, rowY, binW, binH));
+    } else if (pipInBar) {
+      final total = binCount * binW + (binCount - 1) * gap;
+      final left = (size.width - total) / 2;
+      for (var i = 0; i < binCount; i++) {
+        targets.add(Rect.fromLTWH(left + i * (binW + gap), rowY, binW, binH));
+      }
+      final h = barHeight * 1.05;
+      pipRect = Rect.fromLTWH(pauseRect.right + 16 * scale, 8 + barHeight - h + 4, h * 400 / 360, h);
     } else {
       final total = pipW + gap + binCount * binW + (binCount - 1) * gap;
       final left = (size.width - total) / 2;

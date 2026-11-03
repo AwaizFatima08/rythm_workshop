@@ -1,0 +1,59 @@
+{
+  "id": "vehicles_02",
+  "index": 25,
+  "world": 7,
+  "sortBy": "category",
+  "music": "bgm_parade.ogg",
+  "bpm": 100,
+  "beltSpeed": 90,
+  "practiceTaps": false,
+  "voicePrompt": "vo_prompt_vehicles",
+  "spawnEveryBeats": 4,
+  "maxOnBelt": 3,
+  "itemCount": 10,
+  "bins": [
+    {
+      "id": "road",
+      "symbol": "road",
+      "image": "bins/bin_road.png"
+    },
+    {
+      "id": "air",
+      "symbol": "plane-cloud",
+      "image": "bins/bin_air.png"
+    }
+  ],
+  "items": [
+    {
+      "id": "bus",
+      "bin": "road",
+      "image": "items/bus.png"
+    },
+    {
+      "id": "bicycle",
+      "bin": "road",
+      "image": "items/bicycle.png"
+    },
+    {
+      "id": "truck",
+      "bin": "road",
+      "image": "items/truck.png"
+    },
+    {
+      "id": "plane",
+      "bin": "air",
+      "image": "items/plane.png"
+    },
+    {
+      "id": "helicopter",
+      "bin": "air",
+      "image": "items/helicopter.png"
+    },
+    {
+      "id": "balloon",
+      "bin": "air",
+      "image": "items/balloon.png"
+    }
+  ],
+  "sticker": "items/plane.png"
+}

@@ -1,0 +1,59 @@
+{
+  "id": "opposites_02",
+  "index": 28,
+  "world": 8,
+  "sortBy": "category",
+  "music": "bgm_garden.ogg",
+  "bpm": 75,
+  "beltSpeed": 80,
+  "practiceTaps": false,
+  "voicePrompt": "vo_prompt_daynight",
+  "spawnEveryBeats": 4,
+  "maxOnBelt": 3,
+  "itemCount": 10,
+  "bins": [
+    {
+      "id": "day",
+      "symbol": "sun",
+      "image": "bins/bin_day.png"
+    },
+    {
+      "id": "night",
+      "symbol": "moon",
+      "image": "bins/bin_night.png"
+    }
+  ],
+  "items": [
+    {
+      "id": "sun",
+      "bin": "day",
+      "image": "items/sun.png"
+    },
+    {
+      "id": "kite",
+      "bin": "day",
+      "image": "items/kite.png"
+    },
+    {
+      "id": "rainbow",
+      "bin": "day",
+      "image": "items/rainbow.png"
+    },
+    {
+      "id": "moon",
+      "bin": "night",
+      "image": "items/moon.png"
+    },
+    {
+      "id": "stars",
+      "bin": "night",
+      "image": "items/stars.png"
+    },
+    {
+      "id": "owl",
+      "bin": "night",
+      "image": "items/owl.png"
+    }
+  ],
+  "sticker": "items/moon.png"
+}

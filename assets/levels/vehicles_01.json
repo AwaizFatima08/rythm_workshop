@@ -1,0 +1,59 @@
+{
+  "id": "vehicles_01",
+  "index": 24,
+  "world": 7,
+  "sortBy": "category",
+  "music": "bgm_workshop_01.ogg",
+  "bpm": 80,
+  "beltSpeed": 80,
+  "practiceTaps": false,
+  "voicePrompt": "vo_prompt_vehicles",
+  "spawnEveryBeats": 4,
+  "maxOnBelt": 2,
+  "itemCount": 10,
+  "bins": [
+    {
+      "id": "road",
+      "symbol": "road",
+      "image": "bins/bin_road.png"
+    },
+    {
+      "id": "sea",
+      "symbol": "waves",
+      "image": "bins/bin_sea.png"
+    }
+  ],
+  "items": [
+    {
+      "id": "bus",
+      "bin": "road",
+      "image": "items/bus.png"
+    },
+    {
+      "id": "bicycle",
+      "bin": "road",
+      "image": "items/bicycle.png"
+    },
+    {
+      "id": "truck",
+      "bin": "road",
+      "image": "items/truck.png"
+    },
+    {
+      "id": "boat",
+      "bin": "sea",
+      "image": "items/boat.png"
+    },
+    {
+      "id": "ship",
+      "bin": "sea",
+      "image": "items/ship.png"
+    },
+    {
+      "id": "submarine",
+      "bin": "sea",
+      "image": "items/submarine.png"
+    }
+  ],
+  "sticker": "items/bus.png"
+}

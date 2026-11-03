@@ -1,0 +1,59 @@
+{
+  "id": "animals_01",
+  "index": 21,
+  "world": 6,
+  "sortBy": "category",
+  "music": "bgm_garden.ogg",
+  "bpm": 75,
+  "beltSpeed": 75,
+  "practiceTaps": false,
+  "voicePrompt": "vo_prompt_animals",
+  "spawnEveryBeats": 4,
+  "maxOnBelt": 2,
+  "itemCount": 10,
+  "bins": [
+    {
+      "id": "land",
+      "symbol": "hill",
+      "image": "bins/bin_land.png"
+    },
+    {
+      "id": "water",
+      "symbol": "waves",
+      "image": "bins/bin_water.png"
+    }
+  ],
+  "items": [
+    {
+      "id": "cow",
+      "bin": "land",
+      "image": "items/cow.png"
+    },
+    {
+      "id": "cat",
+      "bin": "land",
+      "image": "items/cat.png"
+    },
+    {
+      "id": "goat",
+      "bin": "land",
+      "image": "items/goat.png"
+    },
+    {
+      "id": "fish",
+      "bin": "water",
+      "image": "items/fish.png"
+    },
+    {
+      "id": "crab",
+      "bin": "water",
+      "image": "items/crab.png"
+    },
+    {
+      "id": "octopus",
+      "bin": "water",
+      "image": "items/octopus.png"
+    }
+  ],
+  "sticker": "items/cow.png"
+}

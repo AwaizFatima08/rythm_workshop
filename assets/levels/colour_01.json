@@ -64,5 +64,6 @@
       "bin": "blue",
       "image": "items/duck_blue.png"
     }
-  ]
+  ],
+  "sticker": "items/car_red.png"
 }

@@ -84,5 +84,6 @@
       "bin": "veg",
       "image": "items/potato.png"
     }
-  ]
+  ],
+  "sticker": "items/carrot.png"
 }

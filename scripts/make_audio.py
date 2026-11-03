@@ -171,6 +171,45 @@ def make_music():
     return report
 
 
+# --- v1.2 tracks -----------------------------------------------------------------
+
+def pan_flute(freq, dur):
+    """Soft breathy flute: slow attack, gentle vibrato after the onset, a little air noise."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    vib = 1 + 0.004 * np.sin(2 * np.pi * 5.0 * t) * np.clip((t - 0.15) / 0.2, 0, 1)
+    phase = 2 * np.pi * np.cumsum(freq * vib) / SR
+    y = np.sin(phase) + 0.18 * np.sin(2 * phase) + 0.05 * np.sin(3 * phase)
+    y += 0.04 * noise_burst(dur, 0.05, None, hi=3000, seed=int(freq))
+    a = np.minimum(1, t / 0.045)
+    r = np.clip((dur - t) / 0.12, 0, 1)
+    return y * a * r * np.exp(-t / (dur * 1.6))
+
+
+def snare_24(bar, chord, t, beat):
+    return [(t + i * beat, noise_burst(0.18, 0.003, 0.05, lo=1200, hi=7000, seed=bar * 4 + i), 0.11) for i in (1, 3)]
+
+
+def make_music_v12():
+    P1, P2, P3 = ["C", "Am", "F", "G"], ["F", "G", "C", "Am"], ["Am", "F", "G", "G"]
+    P4 = ["C", "F", "C", "G"]
+    out = AUDIO / "bgm"
+    tracks = {
+        # Garden: 75 BPM, 28 bars (89.6 s) - pan flute over kalimba, gentle shaker.
+        "bgm_garden": (75, [(P1, "a"), (P4, "b"), (P1, "a"), (P2, "c"), (P4, "b"), (P1, "a"), (P3, "d")],
+                       pan_flute, [kalimba_arp, shaker, bass_1], 2),
+        # Parade: 100 BPM, 32 bars (76.8 s) - xylophone march, oom-pah bass, soft drums.
+        "bgm_parade": (100, [(P4, "a"), (P4, "a"), (P1, "b"), (P4, "a"), (P2, "c"), (P4, "a"), (P1, "b"), (P3, "d")],
+                       xylophone, [bass_1_3, soft_kick, snare_24], 3),
+    }
+    report = []
+    for name, (bpm, phrases, voice, parts, seed) in tracks.items():
+        y, total = render_track(bpm, phrases, voice, parts, rng_seed=seed)
+        l, pk = write(out / f"{name}.ogg", y, -20, "OGG")
+        report.append(f"{name}: {bpm} BPM, {total:.2f}s, {total * bpm / 60:.1f} beats, {l:.1f} LUFS, peak {pk:.1f} dBFS")
+    return report
+
+
 # --- sound effects -------------------------------------------------------------
 
 def make_sfx():
@@ -208,5 +247,7 @@ def make_sfx():
 
 
 if __name__ == "__main__":
-    for line in make_music() + make_sfx():
+    import sys
+    # "v12" renders only the two v1.2 tracks, leaving every existing file untouched.
+    for line in (make_music_v12() if sys.argv[1:] == ["v12"] else make_music() + make_music_v12() + make_sfx()):
         print(line)

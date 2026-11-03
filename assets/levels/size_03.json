@@ -72,5 +72,6 @@
       "image": "items/rocket.png",
       "scale": 0.58
     }
-  ]
+  ],
+  "sticker": "items/boat.png"
 }

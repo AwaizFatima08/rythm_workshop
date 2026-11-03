@@ -74,5 +74,6 @@
       "bin": "three",
       "image": "items/count_car_3.png"
     }
-  ]
+  ],
+  "sticker": "items/count_car_3.png"
 }

@@ -1,0 +1,59 @@
+{
+  "id": "music_01",
+  "index": 30,
+  "world": 9,
+  "sortBy": "category",
+  "music": "bgm_parade.ogg",
+  "bpm": 100,
+  "beltSpeed": 85,
+  "practiceTaps": false,
+  "voicePrompt": "vo_prompt_music",
+  "spawnEveryBeats": 4,
+  "maxOnBelt": 2,
+  "itemCount": 10,
+  "bins": [
+    {
+      "id": "hit",
+      "symbol": "mallet",
+      "image": "bins/bin_hit.png"
+    },
+    {
+      "id": "blow",
+      "symbol": "wind",
+      "image": "bins/bin_blow.png"
+    }
+  ],
+  "items": [
+    {
+      "id": "drum",
+      "bin": "hit",
+      "image": "items/drum.png"
+    },
+    {
+      "id": "tabla",
+      "bin": "hit",
+      "image": "items/tabla.png"
+    },
+    {
+      "id": "xylophone",
+      "bin": "hit",
+      "image": "items/xylophone.png"
+    },
+    {
+      "id": "flute",
+      "bin": "blow",
+      "image": "items/flute.png"
+    },
+    {
+      "id": "trumpet",
+      "bin": "blow",
+      "image": "items/trumpet.png"
+    },
+    {
+      "id": "whistle",
+      "bin": "blow",
+      "image": "items/whistle.png"
+    }
+  ],
+  "sticker": "items/xylophone.png"
+}

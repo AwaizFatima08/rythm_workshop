@@ -42,3 +42,16 @@ D2's "12 levels" was the v1 scope; v1.1 ships 18 levels in 5 worlds with the sam
 - World 4 gained a pattern pack: `pattern_02` (red/blue toys, A-B), `pattern_03` (fruit/veg/veg, A-B-B), `pattern_04` (circle/circle/square, A-A-B). The shelf logic was already sequence-agnostic; `SortingRules` now spawns toys in the pattern's proportions so an A-B-B level cannot stall.
 - World 5 "Counting": sort rule `count`. Bins carry one, two or three dots (a shape symbol, never a numeral — no on-screen text for children, D11). Cards show one, two or three of the same toy, built from the existing toy SVGs (`make_art.py count`).
 - New voice line `vo_prompt_count`: "One here, two there, three over there!" (EN) / "ایک یہاں، دو وہاں، تین اُدھر!" (UR), Kokoro drafts like the others.
+
+## 3. v1.2 additions (2026-11-04)
+
+Owner chose all proposed chapters and extras. 32 levels in 9 worlds, same JSON format and rules engine:
+- **New worlds 6-9**, each 2 bins → 2 bins → 3 bins (sort rule `category`, picture bins): Animal Friends (land / water / sky), Things That Go (road / water / air), Opposites (hot / cold, day / night, then all four), Music Makers (hit / blow / shake). Every bin carries a picture plaque, so meaning is never colour alone (D6). No item appears in two bins (the sun is a day thing only; there is no sun among hot things).
+- **Four bins** (`opposites_03`): the bin row then needs the full width, so Pip moves into the top bar between pause and Milo. Checked on 11 screen sizes down to 640×360.
+- **Counting to five**: `count_04` (2/3/4) and `count_05` (3/4/5). Bins show dice-style dots, still no numerals (D11).
+- **Sticker album**: one sticker per level (`sticker` in each level file), earned when the level is finished. Derived from the stars already stored; no new data, nothing leaves the device (D2/D3). Opened from a book button on Home; no text.
+- **World picker** scrolls sideways: cards stay ≥160 dp tall and the next card always peeks in at the edge.
+- **Music**: `bgm_garden` (75 BPM, pan flute) and `bgm_parade` (100 BPM, xylophone march), synthesised like the others: C major, whole-bar loops, −20 LUFS. No third-party licences.
+- **Voice**: seven new prompts (animals, vehicles, hot/cold, day/night, opposites, music, count to five), Kokoro drafts in English and polite-register Urdu. Listen before release.
+- **Art**: `scripts/make_art_v12.py` draws all v1.2 images and renders only those, so hand-replaced PNGs elsewhere survive.
+

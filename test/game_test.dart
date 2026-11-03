@@ -218,7 +218,11 @@ void main() {
     await h.end();
   });
 
-  for (final id in ['colour_03', 'size_01', 'shape_02', 'food_02', 'pattern_01']) {
+  for (final id in [
+    'colour_03', 'size_01', 'shape_02', 'food_02', 'pattern_01', //
+    // v1.2: three picture bins, the four-bin opposites level, and counting to five.
+    'animals_03', 'vehicles_03', 'opposites_03', 'music_03', 'count_05',
+  ]) {
     testWidgets('$id can be finished by sorting every toy; reward result has the song', (tester) async {
       final h = Harness(tester, loadLevel(id));
       await h.start(seed: 7, size: const Size(915, 412));

@@ -1,0 +1,79 @@
+{
+  "id": "count_05",
+  "index": 20,
+  "world": 5,
+  "sortBy": "count",
+  "music": "bgm_workshop_02.ogg",
+  "bpm": 90,
+  "beltSpeed": 90,
+  "practiceTaps": false,
+  "voicePrompt": "vo_prompt_count_more",
+  "spawnEveryBeats": 4,
+  "maxOnBelt": 3,
+  "itemCount": 12,
+  "bins": [
+    {
+      "id": "three",
+      "symbol": "three",
+      "image": "bins/bin_three.png"
+    },
+    {
+      "id": "four",
+      "symbol": "four",
+      "image": "bins/bin_four.png"
+    },
+    {
+      "id": "five",
+      "symbol": "five",
+      "image": "bins/bin_five.png"
+    }
+  ],
+  "items": [
+    {
+      "id": "count_duck_3",
+      "bin": "three",
+      "image": "items/count_duck_3.png"
+    },
+    {
+      "id": "count_ball_3",
+      "bin": "three",
+      "image": "items/count_ball_3.png"
+    },
+    {
+      "id": "count_car_3",
+      "bin": "three",
+      "image": "items/count_car_3.png"
+    },
+    {
+      "id": "count_duck_4",
+      "bin": "four",
+      "image": "items/count_duck_4.png"
+    },
+    {
+      "id": "count_ball_4",
+      "bin": "four",
+      "image": "items/count_ball_4.png"
+    },
+    {
+      "id": "count_car_4",
+      "bin": "four",
+      "image": "items/count_car_4.png"
+    },
+    {
+      "id": "count_duck_5",
+      "bin": "five",
+      "image": "items/count_duck_5.png"
+    },
+    {
+      "id": "count_ball_5",
+      "bin": "five",
+      "image": "items/count_ball_5.png"
+    },
+    {
+      "id": "count_car_5",
+      "bin": "five",
+      "image": "items/count_car_5.png"
+    }
+  ],
+  "sticker": "items/count_duck_5.png"
+}

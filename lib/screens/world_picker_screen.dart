@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 import '../app.dart';
@@ -13,35 +15,42 @@ class WorldPickerScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final services = AppScope.of(context);
     final size = MediaQuery.sizeOf(context);
-    final cardH = (size.height * 0.5).clamp(160.0, 320.0);
+    // About 3.3 cards fit across, so part of the next card always peeks in at the edge
+    // (a card is 1.25x as wide as tall, plus 16 dp padding). Never below 160 dp tall.
+    final fitH = ((size.width - 112) / 3.3 - 16) / 1.25;
+    final cardH = fitH.clamp(160.0, max(160.0, min(320.0, size.height * 0.5))).toDouble();
+    final worlds = services.levels.worldCount;
     return Scaffold(
       body: WorkshopBackground(
         child: Stack(
           children: [
-            const Positioned(top: 8, left: 12, child: BackArrowButton()),
-            Center(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      for (var w = 1; w <= services.levels.worldCount; w++)
-                        Padding(
-                          padding: const EdgeInsets.all(8),
-                          child: _WorldCard(
-                            world: w,
-                            height: cardH,
-                            stars: services.levels.world(w).where((l) => services.settings.stars(l.id) > 0).length,
-                            of: services.levels.world(w).length,
-                          ),
-                        ),
-                    ],
-                  ),
+            // Full-size cards in a row the child can swipe; the next card peeks in at
+            // the edge so it is clear there are more worlds.
+            Align(
+              alignment: const Alignment(0, 0.15),
+              child: SizedBox(
+                height: cardH + cardH * 0.16 + 24,
+                child: ListView.builder(
+                  key: const ValueKey('world-list'),
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.fromLTRB(88, 0, 24, 0),
+                  itemCount: worlds,
+                  itemBuilder: (context, i) {
+                    final w = i + 1;
+                    return Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: _WorldCard(
+                        world: w,
+                        height: cardH,
+                        stars: services.levels.world(w).where((l) => services.settings.stars(l.id) > 0).length,
+                        of: services.levels.world(w).length,
+                      ),
+                    );
+                  },
                 ),
               ),
             ),
+            const Positioned(top: 8, left: 12, child: BackArrowButton()),
           ],
         ),
       ),

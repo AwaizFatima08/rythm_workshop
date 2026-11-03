@@ -88,5 +88,6 @@
   "pattern": [
     "fruit",
     "veg"
-  ]
+  ],
+  "sticker": "items/banana.png"
 }
