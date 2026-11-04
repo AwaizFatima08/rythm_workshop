@@ -73,90 +73,103 @@ class _ParentalGateState extends State<ParentalGate> {
   }
 
   Widget _key(String label, VoidCallback onTap) => Padding(
-        padding: const EdgeInsets.all(4),
-        child: SizedBox(
-          width: 64,
-          height: 64,
-          child: ElevatedButton(
-            key: ValueKey('gate-key-$label'),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Palette.blue,
-              foregroundColor: Colors.white,
-              padding: EdgeInsets.zero,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-            ),
-            onPressed: onTap,
-            child: Text(label, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.bold)),
-          ),
+    padding: const EdgeInsets.all(4),
+    child: SizedBox(
+      width: 64,
+      height: 64,
+      child: ElevatedButton(
+        key: ValueKey('gate-key-$label'),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: Palette.blue,
+          foregroundColor: Colors.white,
+          padding: EdgeInsets.zero,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         ),
-      );
+        onPressed: onTap,
+        child: Text(label, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.bold)),
+      ),
+    ),
+  );
 
   Widget _keypad() => Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (final row in const [
-            [1, 2, 3],
-            [4, 5, 6],
-            [7, 8, 9],
-          ])
-            Row(mainAxisSize: MainAxisSize.min, children: [
-              for (final d in row) _key('$d', () => _tapDigit(d)),
-            ]),
-          Row(mainAxisSize: MainAxisSize.min, children: [
-            _key('0', () => _tapDigit(0)),
-            _key('⌫', _clear),
-          ]),
-        ],
-      );
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      for (final row in const [
+        [1, 2, 3],
+        [4, 5, 6],
+        [7, 8, 9],
+      ])
+        Row(mainAxisSize: MainAxisSize.min, children: [for (final d in row) _key('$d', () => _tapDigit(d))]),
+      Row(mainAxisSize: MainAxisSize.min, children: [_key('0', () => _tapDigit(0)), _key('⌫', _clear)]),
+    ],
+  );
 
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      insetPadding: const EdgeInsets.all(12), // fits a 360 dp-tall phone
+      // Phones with a large "display size" can leave only ~320 dp of landscape height
+      // (e.g. Oppo CPH2743): tight insets, and the whole dialog scales down if needed.
+      insetPadding: const EdgeInsets.all(8),
       backgroundColor: Palette.cream,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            SizedBox(
-              width: 240,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const Text('Grown-ups only',
-                      style: TextStyle(fontSize: 22, height: 1.2, fontWeight: FontWeight.bold, color: Palette.walnut)),
-                  const SizedBox(height: 6),
-                  // The "try again" note replaces the instruction so the dialog
-                  // never grows taller than a 360 dp phone.
-                  SizedBox(
-                    height: 40,
-                    child: _showError
-                        ? const Text('Not quite — here is a new one.',
-                            style: TextStyle(fontSize: 15, height: 1.2, color: Palette.red))
-                        : const Text('Solve this to open Settings.',
-                            style: TextStyle(fontSize: 16, height: 1.2, color: Palette.walnut)),
-                  ),
-                  const SizedBox(height: 8),
-                  Text('$_a × $_b = ${_typed.padRight(2, '_')}',
-                      key: const ValueKey('gate-problem'),
-                      style: const TextStyle(fontSize: 32, height: 1.2, fontWeight: FontWeight.w800, color: Palette.walnut)),
-                  const SizedBox(height: 16),
-                  SizedBox(
-                    height: 56,
-                    child: OutlinedButton(
-                      onPressed: () => Navigator.of(context).pop(false),
-                      child: const Text('Close', style: TextStyle(fontSize: 18)),
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(
+                width: 240,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const Text(
+                      'Grown-ups only',
+                      style: TextStyle(fontSize: 22, height: 1.2, fontWeight: FontWeight.bold, color: Palette.walnut),
                     ),
-                  ),
-                ],
+                    const SizedBox(height: 6),
+                    // The "try again" note replaces the instruction so the dialog
+                    // never grows taller than a 360 dp phone.
+                    SizedBox(
+                      height: 40,
+                      child: _showError
+                          ? const Text(
+                              'Not quite — here is a new one.',
+                              style: TextStyle(fontSize: 15, height: 1.2, color: Palette.red),
+                            )
+                          : const Text(
+                              'Solve this to open Settings.',
+                              style: TextStyle(fontSize: 16, height: 1.2, color: Palette.walnut),
+                            ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      '$_a × $_b = ${_typed.padRight(2, '_')}',
+                      key: const ValueKey('gate-problem'),
+                      style: const TextStyle(
+                        fontSize: 32,
+                        height: 1.2,
+                        fontWeight: FontWeight.w800,
+                        color: Palette.walnut,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    SizedBox(
+                      height: 56,
+                      child: OutlinedButton(
+                        onPressed: () => Navigator.of(context).pop(false),
+                        child: const Text('Close', style: TextStyle(fontSize: 18)),
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(width: 16),
-            _keypad(),
-          ],
+              const SizedBox(width: 16),
+              _keypad(),
+            ],
+          ),
         ),
       ),
     );

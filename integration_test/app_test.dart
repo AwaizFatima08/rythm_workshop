@@ -11,6 +11,7 @@ import 'package:rhythm_workshop/screens/home_screen.dart';
 import 'package:rhythm_workshop/screens/level_picker_screen.dart';
 import 'package:rhythm_workshop/screens/parent_settings_screen.dart';
 import 'package:rhythm_workshop/screens/reward_screen.dart';
+import 'package:rhythm_workshop/screens/sticker_album_screen.dart';
 import 'package:rhythm_workshop/settings/game_settings.dart';
 import 'package:rhythm_workshop/widgets/buttons.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -83,6 +84,17 @@ void main() {
     }
   }
 
+  /// Swipes the world row until world [w]'s card is on screen (v1.2 has 9 worlds).
+  Future<void> openWorld(WidgetTester tester, int w) async {
+    await waitFor(tester, find.byKey(const ValueKey('world-list')));
+    final row = find.descendant(of: find.byKey(const ValueKey('world-list')), matching: find.byType(Scrollable));
+    await tester.scrollUntilVisible(find.byKey(ValueKey('world-$w')), 150, scrollable: row);
+    await tester.scrollUntilVisible(find.byKey(ValueKey('world-$w')), -150, scrollable: row);
+    await wait(tester, 0.5);
+    await tester.tap(find.byKey(ValueKey('world-$w')));
+    await wait(tester, 0.8);
+  }
+
   testWidgets('full journey on device with real audio', (tester) async {
     SharedPreferences.setMockInitialValues({});
     final settings = await GameSettings.load();
@@ -93,10 +105,10 @@ void main() {
     // Splash loads sounds and levels, then Home.
     await waitFor(tester, find.byType(HomeScreen), timeout: 30);
     expect(audio.isReady, isTrue, reason: 'flutter_soloud initialised and effects loaded');
-    expect(services.levels.all, hasLength(18));
+    expect(services.levels.all, hasLength(32));
 
     await tapKey(tester, 'play');
-    await tapKey(tester, 'world-1');
+    await openWorld(tester, 1);
     await tapKey(tester, 'level-colour_01');
     await waitFor(tester, find.byType(GameplayScreen));
     await wait(tester, 1.5);
@@ -164,7 +176,7 @@ void main() {
     // Pattern level (world 4, level 12).
     await tester.tap(find.byType(BackArrowButton)); // the app's own 64 dp back arrow
     await wait(tester, 0.8);
-    await tapKey(tester, 'world-4');
+    await openWorld(tester, 4);
     await tapKey(tester, 'level-pattern_01');
     await waitFor(tester, find.byType(GameplayScreen));
     await wait(tester, 1.5);
@@ -175,6 +187,31 @@ void main() {
     await waitFor(tester, find.byType(RewardScreen));
     expect(settings.stars('pattern_01'), 3);
     expect(game3.rules.correctTargetFor(game3.level.items.first), anyOf(isNull, shelfId));
+
+    // v1.2: the four-bin Opposites level (world 8), then its sticker in the album.
+    tester.state<NavigatorState>(find.byType(Navigator)).popUntil((r) => r.isFirst);
+    await waitFor(tester, find.byType(HomeScreen));
+    await wait(tester, 0.8);
+    await tapKey(tester, 'play');
+    await openWorld(tester, 8);
+    await tapKey(tester, 'level-opposites_03');
+    await waitFor(tester, find.byType(GameplayScreen));
+    await wait(tester, 1.5);
+    final game4 = WorkshopGame.current!;
+    expect(game4.level.bins, hasLength(4));
+    expect(game4.targets, hasLength(4));
+    await playToEnd(tester, game4);
+    await waitFor(tester, find.byType(RewardScreen));
+    expect(settings.stars('opposites_03'), 3);
+    tester.state<NavigatorState>(find.byType(Navigator)).popUntil((r) => r.isFirst);
+    await waitFor(tester, find.byType(HomeScreen));
+    await wait(tester, 0.8);
+    await tapKey(tester, 'album');
+    await waitFor(tester, find.byType(StickerAlbumScreen));
+    final album = find.descendant(of: find.byKey(const ValueKey('album-list')), matching: find.byType(Scrollable));
+    await tester.scrollUntilVisible(find.byKey(const ValueKey('sticker-opposites_03')), 150, scrollable: album);
+    expect(tester.widget<Sticker>(find.byKey(const ValueKey('sticker-opposites_03'))).earned, isTrue);
+    expect(tester.widget<Sticker>(find.byKey(const ValueKey('sticker-opposites_01'))).earned, isFalse);
   });
 
   testWidgets('settings through the parental gate; Urdu voice plays', (tester) async {

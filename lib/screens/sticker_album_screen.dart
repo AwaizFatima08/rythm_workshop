@@ -11,8 +11,22 @@ import 'common.dart';
 /// The sticker album: one row per world, one sticker per level. A finished level's
 /// sticker is in full colour; the rest show a faint shadow of what is still to earn.
 /// No numbers or text. Stickers come from the stars already saved on the device.
-class StickerAlbumScreen extends StatelessWidget {
+class StickerAlbumScreen extends StatefulWidget {
   const StickerAlbumScreen({super.key});
+
+  @override
+  State<StickerAlbumScreen> createState() => _StickerAlbumScreenState();
+}
+
+class _StickerAlbumScreenState extends State<StickerAlbumScreen> {
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Decode every sticker up front so the album appears complete, not slot by slot.
+    for (final level in AppScope.read(context).levels.all) {
+      precacheImage(AssetImage('assets/images/${level.sticker}'), context);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {

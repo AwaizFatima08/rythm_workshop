@@ -39,7 +39,8 @@ Future<void> settle(WidgetTester tester) async {
 }
 
 void main() {
-  for (final size in const [Size(753, 339), Size(1280, 800)]) {
+  // 703x320: Oppo CPH2743 with a large display size; 753x339: Galaxy A12; 1280x800: tablet.
+  for (final size in const [Size(703, 320), Size(753, 339), Size(1280, 800)]) {
     testWidgets('every child screen lays out without overflow at ${size.width.toInt()}x${size.height.toInt()}',
         (tester) async {
       final level = loadLevel('colour_03');

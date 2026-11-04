@@ -39,8 +39,11 @@ v1.0.0 (versionCode 1) is live on Google Play. **v1.1.0 (versionCode 2) was subm
 - Device test: build first, then run with the emulator up:
   `flutter build apk --debug -t integration_test/app_test.dart` then
   `flutter drive --driver=test_driver/integration_test.dart --target=integration_test/app_test.dart --use-application-binary build/app/outputs/flutter-apk/app-debug.apk -d emulator-5590`
+- Store screenshots (one run per screen size; set the emulator's `wm size`/`wm density` first):
+  `RW_SHOT_DIR=store-assets/screenshots-tablet/10inch flutter drive --driver=test_driver/screenshot_driver.dart --target=integration_test/store_screenshots_test.dart -d emulator-5590`
+- Heavy jobs (builds, emulator) go through `jobq run --name … -- …` (see ~/.claude/heavy-jobs.md).
 - Release: `flutter build appbundle --release` (signs via `android/key.properties` → `.secrets/rhythm-workshop-upload.keystore`).
-- Assets (venv `~/tools/venvs/rhythm`): `scripts/make_audio.py`, `scripts/make_voice.py` (Kokoro model in `~/tools/kokoro/`), `scripts/import_voice.py`, `scripts/make_art.py` (Inkscape), `scripts/make_icons.py`, `scripts/make_store_assets.py`, `scripts/make_levels.py`.
+- Assets (venv `~/tools/venvs/rhythm`): `scripts/make_audio.py` (`v12` = only the two v1.2 tracks), `scripts/make_art_v12.py` (only the v1.2 art), `scripts/make_voice.py` (Kokoro model in `~/tools/kokoro/`), `scripts/import_voice.py`, `scripts/make_art.py` (Inkscape), `scripts/make_icons.py`, `scripts/make_store_assets.py`, `scripts/make_levels.py`.
 
 ## Machine notes
 - JDK 21: `~/jdks/jdk-21.0.12.1+1`. Gradle heap is capped at 1.5 GB in `android/gradle.properties` because other sessions share the 15 GB of RAM.

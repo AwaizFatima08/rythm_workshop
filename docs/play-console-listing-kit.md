@@ -61,6 +61,8 @@ Everything to paste into Play Console for the first release. Publisher: **HomiLa
 | App icon 512×512 | `store-assets/icon-512.png` |
 | Feature graphic 1024×500 | `store-assets/feature-graphic-1024x500.png` |
 | Phone screenshots (landscape 2160×1080, 2:1) | `store-assets/screenshots/01-home.png` … `05-gameplay.png` (from the release build) |
+| 7-inch tablet screenshots (1920×1200) | `store-assets/screenshots-tablet/7inch/01-home.png` … `06-album.png` (v1.2) |
+| 10-inch tablet screenshots (2560×1600) | `store-assets/screenshots-tablet/10inch/01-home.png` … `06-album.png` (v1.2) |
 
 ## App content forms
 
