@@ -1,6 +1,6 @@
 # Testing Rhythm Workshop
 
-## 1. Host tests (`flutter test`, 94 tests, ~20 s)
+## 1. Host tests (`flutter test`, 136 tests, ~30 s)
 
 | File | Covers |
 | --- | --- |
@@ -28,6 +28,9 @@ On a real phone add `--dart-define=RW_REAL_DEVICE=true` to the build: the music 
 **Result 2026-09-25, Galaxy A12** (SM-A125F, Android 12, Helio P35, 753×339 dp; run by the device-testing session at commit 17a4d68 with `RW_REAL_DEVICE=true`): **3/3 passed**. The music clock was within 0.3% of real time (8034 vs 8010 ms, and −0.17% on a second run), with no steady drift.
 
 **Result 2026-09-25** (emulator `rhythm_api35`, Android 15, 915×411 dp): **3/3 passed** (journey, settings/voices, harness). The music clock ran at 90–92% of real time on this emulator (no host sound device); the game's beats matched the music position exactly.
+
+**Result 2026-11-04, v1.2.0, Oppo CPH2743** (Android 16, large display size: landscape 703×320 dp; strict `RW_REAL_DEVICE=true`): **3/3 passed**. Music clock 8034 ms vs 8037 ms of real time (−0.04%; +0.06% on an earlier run). The journey now also swipes to World 8, plays the four-bin Opposites level to the end with real drags and finds its sticker in the album. The first run found the parental gate 16 px too tall for 320 dp; fixed (scale-down) and every child screen is now host-tested at 703×320 too.
+The emulator (`-no-audio`, per the machine rules) drained audio at under 50% of real time, so its clock checks fail; use a real phone for timing.
 
 ## 3. Release checks (done)
 

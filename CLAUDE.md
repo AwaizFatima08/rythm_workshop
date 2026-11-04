@@ -20,10 +20,10 @@ A sort-to-the-beat learning game for children aged 3–6: toys ride a conveyor b
 - GitHub (**public**): `git@github.com:AwaizFatima08/rythm_workshop.git` (the folder and repo keep the "rythm" spelling)
 - Backup: `bash scripts/backup.sh`. Commit first; the GitHub layer refuses to push with untracked or uncommitted files.
 
-## Status (2026-10-08)
-v1.0.0 (versionCode 1) is live on Google Play. **v1.1.0 (versionCode 2) was submitted to Google Play on 2026-10-08 (in review)**; `releases/v1.1.0-2/` holds the AAB, APK, SHA256SUMS and BUILD_INFO. Contents: 18 levels in 5 worlds — world 4 gained a pattern pack (`pattern_02` red/blue A-B, `pattern_03` fruit/veg A-B-B, `pattern_04` circle/circle/square A-A-B) and world 5 "Counting" (`count_01..03`, new sort rule `count`: bins with one/two/three dots, cards with that many toys). New voice line `vo_prompt_count` (Kokoro draft, EN+UR — listen before release). `SortingRules` now spawns pattern levels in the pattern's proportions (an A-B-B level needs twice as many B). Regenerate only new art with `python3 scripts/make_art.py count`; regenerate single voice lines with `make_voice.py <id>` so imported recordings survive. The in-app privacy text now also lists homilabs.smc@gmail.com.
+## Status (2026-11-04)
+v1.1.0 (versionCode 2) went to Play on 2026-10-08. **v1.2.0 (versionCode 3) is built, signed and tested, ready for the owner to upload**; `releases/v1.2.0-3/` holds the AAB, APK, SHA256SUMS and BUILD_INFO. Contents: 32 levels in 9 worlds — new worlds 6-9 (Animal Friends, Things That Go, Opposites with a four-bin level, Music Makers), Counting up to five (`count_04/05`), a sticker album (one `sticker` per level, earned from saved stars), a sideways-scrolling world picker, `bgm_garden` (75 BPM) and `bgm_parade` (100 BPM), seven new EN+UR voice prompts (Kokoro drafts — listen before release). Decisions: `docs/design-review-v1.md` §3. Release notes and tablet screenshots: `docs/play-console-listing-kit.md`, `store-assets/screenshots-tablet/`.
 - `releases/v1.0.0-1/`: AAB, APK, SHA256SUMS, BUILD_INFO (gitignored; in the local and Drive backups).
-- Tests: 101 host tests; on-device suite 3/3 on the emulator and 3/3 on the Galaxy A12 (clock within 0.3%). Owner checks by ear and with children remain (`docs/testing.md` §4).
+- Tests: 136 host tests; on-device suite 3/3 on the Oppo CPH2743 (v1.2, clock within 0.06%) and earlier on the Galaxy A12. Owner checks by ear and with children remain (`docs/testing.md` §4).
 - Website (Hostinger): https://rhythmworkshop.homilabs.org/ (landing, privacy, terms, delete-my-data; source in `website/`). The old GitHub Pages policy copy remains as a backup. Once the app is live, swap the site's "Coming soon" button for the Google Play badge.
 - Play Console text and forms: `docs/play-console-listing-kit.md`. Store graphics: `store-assets/`.
 
@@ -35,7 +35,7 @@ v1.0.0 (versionCode 1) is live on Google Play. **v1.1.0 (versionCode 2) was subm
 - `lib/settings/game_settings.dart`: the single `ChangeNotifier` (shared_preferences). `lib/widgets/parental_gate.dart`; `lib/widgets/keep_awake.dart` (screen-on during play, via a channel in `MainActivity.kt`).
 
 ## Commands
-- Host tests: `flutter test` (94 tests: rules, beat clock, layouts, assets, full level play with real drags, screens).
+- Host tests: `flutter test` (136 tests: rules, beat clock, layouts, assets, full level play with real drags, screens).
 - Device test: build first, then run with the emulator up:
   `flutter build apk --debug -t integration_test/app_test.dart` then
   `flutter drive --driver=test_driver/integration_test.dart --target=integration_test/app_test.dart --use-application-binary build/app/outputs/flutter-apk/app-debug.apk -d emulator-5590`
