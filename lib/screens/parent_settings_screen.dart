@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../app.dart';
 import '../settings/game_settings.dart';
 import '../theme.dart';
+import 'more_apps.dart';
 
-/// Shown in Settings as plain text (no web link, so no extra gate is needed).
+/// Shown in Settings as plain text (no web link). The only links on this screen
+/// are the Google Play ones below, and the whole screen is behind the parental gate.
 const privacyPolicyText = '''
 Rhythm Workshop collects no personal information and does not connect to the internet.
 
@@ -15,7 +18,7 @@ Rhythm Workshop collects no personal information and does not connect to the int
 Published by HomiLabs Solutions. Questions: info@homilabs.org or homilabs.smc@gmail.com''';
 
 /// Shown in Parent settings. Must match pubspec.yaml (a test checks it).
-const appVersion = '1.2.0';
+const appVersion = '1.2.1';
 
 /// Grown-up settings, reached only through the parental gate. Plain text is fine here.
 class ParentSettingsScreen extends StatelessWidget {
@@ -138,6 +141,25 @@ class ParentSettingsScreen extends StatelessWidget {
               ),
             ),
             const Divider(height: 32),
+            ListTile(
+              key: const ValueKey('rate-app'),
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.star_rate_rounded, color: Palette.walnut),
+              title: const Text('Rate this app on Google Play', style: title),
+              trailing: const Icon(Icons.open_in_new, color: Palette.walnut),
+              onTap: () => _openPlay(ownPackage),
+            ),
+            const SizedBox(height: 8),
+            const Text('More from HomiLabs', style: title),
+            const Text('Free, ad-free apps for children. Links open Google Play.', style: note),
+            for (final app in moreApps)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(app.name, style: note),
+                trailing: const Icon(Icons.open_in_new, color: Palette.walnut),
+                onTap: () => _openPlay(app.package),
+              ),
+            const Divider(height: 32),
             const Text('Privacy policy', style: title),
             const SizedBox(height: 6),
             const Text(privacyPolicyText, style: note),
@@ -149,3 +171,6 @@ class ParentSettingsScreen extends StatelessWidget {
     );
   }
 }
+
+Future<void> _openPlay(String package) =>
+    launchUrl(Uri.parse(playLink(package)), mode: LaunchMode.externalApplication);

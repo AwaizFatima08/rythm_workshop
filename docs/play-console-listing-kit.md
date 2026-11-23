@@ -98,6 +98,15 @@ Everything to paste into Play Console for the first release. Publisher: **HomiLa
 - Upload key: `.secrets/rhythm-workshop-upload.keystore` (alias `upload`); passwords in `.secrets/rhythm-workshop-upload-keystore-credentials.txt`. Both are in the local and Drive backups, never in GitHub. Upload certificate SHA-1 `1F:3D:8C:93:FD:6C:50:B6:B8:F2:40:EB:CF:68:77:EF:2B:D4:39:1C`.
 
 
+## Release notes — v1.2.1 (versionCode 4)
+
+```
+<en-US>
+• New: Rate this app and More from HomiLabs in Parent settings (behind the grown-up check) to rate the app and find more HomiLabs apps for children.
+• Small fixes and improvements.
+</en-US>
+```
+
 ## Release notes — v1.2.0 (versionCode 3)
 
 ```
