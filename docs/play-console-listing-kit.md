@@ -58,11 +58,13 @@ Everything to paste into Play Console for the first release. Publisher: **HomiLa
 
 | Asset | File |
 | --- | --- |
-| App icon 512×512 | `store-assets/icon-512.png` |
-| Feature graphic 1024×500 | `store-assets/feature-graphic-1024x500.png` |
-| Phone screenshots (landscape 2160×1080, 2:1) | `store-assets/screenshots/01-home.png` … `05-gameplay.png` (from the release build) |
-| 7-inch tablet screenshots (1920×1200) | `store-assets/screenshots-tablet/7inch/01-home.png` … `06-album.png` (v1.2) |
-| 10-inch tablet screenshots (2560×1600) | `store-assets/screenshots-tablet/10inch/01-home.png` … `06-album.png` (v1.2) |
+| App icon 512×512 | `store-assets/icon-512.png` (v1.2.2: Z-Image penguin) |
+| Feature graphic 1024×500 | `store-assets/feature-graphic-1024x500.png` (v1.2.2: Z-Image painting + title) |
+| Phone screenshots (landscape 2160×1080, 2:1) | `store-assets/screenshots/01-home.png` … `06-album.png` (v1.2.2) |
+| 7-inch tablet screenshots (1920×1200) | `store-assets/screenshots-tablet/7inch/01-home.png` … `06-album.png` (v1.2.2) |
+| 10-inch tablet screenshots (2560×1600) | `store-assets/screenshots-tablet/10inch/01-home.png` … `06-album.png` (v1.2.2) |
+
+The painted art (icon, feature graphic, backdrop, world cards) was made with Z-Image on homidev and approved by Homi on 2026-11-26; sources and licence rows are in `assets/ASSET-REGISTER.md`. `scripts/make_zimage_art.py` then `scripts/make_icons.py` rebuild the icon and feature graphic.
 
 ## App content forms
 
@@ -97,6 +99,15 @@ Everything to paste into Play Console for the first release. Publisher: **HomiLa
 - Target SDK 36, min SDK 24. Release APK/AAB has **no INTERNET permission** (checked with `aapt2 dump permissions`).
 - Upload key: `.secrets/rhythm-workshop-upload.keystore` (alias `upload`); passwords in `.secrets/rhythm-workshop-upload-keystore-credentials.txt`. Both are in the local and Drive backups, never in GitHub. Upload certificate SHA-1 `1F:3D:8C:93:FD:6C:50:B6:B8:F2:40:EB:CF:68:77:EF:2B:D4:39:1C`.
 
+
+## Release notes — v1.2.2 (versionCode 5)
+
+```
+<en-US>
+• A fresh new look: a painted workshop room and new pictures for all nine worlds.
+• New app icon.
+</en-US>
+```
 
 ## Release notes — v1.2.1 (versionCode 4)
 

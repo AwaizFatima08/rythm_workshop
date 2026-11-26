@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rhythm_workshop/art.dart';
 import 'package:rhythm_workshop/audio/audio_engine.dart';
 import 'package:rhythm_workshop/levels/level.dart';
 import 'package:rhythm_workshop/screens/parent_settings_screen.dart';
@@ -136,8 +137,8 @@ void main() {
       }
     }
     for (final f in [
-      'ui/background.png',
-      for (var w = 1; w <= 9; w++) 'worlds/world_$w.png',
+      backgroundImage,
+      for (var w = 1; w <= 9; w++) worldCardImages[w]!,
       for (final c in ['milo_idle', 'milo_hit_left', 'milo_hit_right', 'milo_celebrate', 'pip_idle', 'pip_clap',
         'pip_point', 'pip_hmm', 'pip_dance', 'pip_wave', 'pip_sleep'])
         'characters/$c.png',

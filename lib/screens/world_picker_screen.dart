@@ -90,7 +90,7 @@ class _WorldCardState extends State<_WorldCard> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Image.asset('assets/images/worlds/world_${widget.world}.png', height: widget.height),
+              WorldCardArt(world: widget.world, height: widget.height),
               const SizedBox(height: 6),
               StarRow(count: widget.stars, of: widget.of, size: widget.height * (widget.of > 3 ? 0.11 : 0.16)),
             ],

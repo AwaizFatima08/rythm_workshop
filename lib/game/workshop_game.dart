@@ -6,6 +6,7 @@ import 'package:flame/game.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import '../art.dart';
 import '../audio/audio_engine.dart';
 import '../audio/beat_clock.dart';
 import '../levels/level.dart';
@@ -94,7 +95,7 @@ class WorkshopGame extends FlameGame {
     current = this;
     layout = WorkshopLayout(Size(size.x, size.y), binCount: level.bins.length, pattern: level.isPattern);
     await images.loadAll([
-      'ui/background.png',
+      backgroundImage,
       for (final b in level.bins) b.image,
       for (final i in level.items) i.image,
       for (final f in _characterFrames) 'characters/$f.png',
@@ -102,7 +103,7 @@ class WorkshopGame extends FlameGame {
     final frames = {for (final f in _characterFrames) f: Sprite(images.fromCache('characters/$f.png'))};
 
     // Background covers the screen, anchored to the floor.
-    final bg = images.fromCache('ui/background.png');
+    final bg = images.fromCache(backgroundImage);
     final cover = max(size.x / bg.width, size.y / bg.height);
     add(SpriteComponent(
       sprite: Sprite(bg),

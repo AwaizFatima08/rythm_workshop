@@ -55,7 +55,7 @@ class _StickerAlbumScreenState extends State<StickerAlbumScreen> {
                     ),
                     child: Row(
                       children: [
-                        Image.asset('assets/images/worlds/world_$w.png', height: slot * 0.9),
+                        WorldCardArt(world: w, height: slot * 0.9),
                         const SizedBox(width: 12),
                         Expanded(
                           child: Wrap(

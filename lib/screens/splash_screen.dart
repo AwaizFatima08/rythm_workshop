@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../app.dart';
+import '../art.dart';
 import '../theme.dart';
 import 'common.dart';
 import 'home_screen.dart';
@@ -34,7 +35,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     await Future.wait([
       services.audio.init(),
       services.levels.load(),
-      for (final f in ['ui/background.png', 'characters/pip_wave.png', 'characters/pip_idle.png'])
+      for (final f in [backgroundImage, 'characters/pip_wave.png', 'characters/pip_idle.png'])
         precacheImage(AssetImage('assets/images/$f'), context),
     ]);
     await minTime;

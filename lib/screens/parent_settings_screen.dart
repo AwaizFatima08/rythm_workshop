@@ -18,7 +18,7 @@ Rhythm Workshop collects no personal information and does not connect to the int
 Published by HomiLabs Solutions. Questions: info@homilabs.org or homilabs.smc@gmail.com''';
 
 /// Shown in Parent settings. Must match pubspec.yaml (a test checks it).
-const appVersion = '1.2.1';
+const appVersion = '1.2.2';
 
 /// Grown-up settings, reached only through the parental gate. Plain text is fine here.
 class ParentSettingsScreen extends StatelessWidget {
