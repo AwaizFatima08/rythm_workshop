@@ -1,4 +1,4 @@
-import 'dart:ui';
+import 'package:flutter/widgets.dart';
 
 /// Painted art from homidev (Z-Image), approved by Homi on 2026-11-26.
 /// Paths are relative to assets/images/, as Flame's image cache expects.
@@ -27,3 +27,8 @@ const worldAccents = {
   8: Color(0xFF5C6BC0),
   9: Color(0xFF8E24AA),
 };
+
+/// World card art decoded at 768 px wide (enough for a 10-inch tablet), so cards appear at once and use
+/// about half the memory of the full 1024 px painting. The splash screen precaches these.
+ImageProvider worldCardProvider(int world) =>
+    ResizeImage(AssetImage('assets/images/${worldCardImages[world]}'), width: 768);

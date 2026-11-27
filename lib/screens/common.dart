@@ -24,7 +24,7 @@ class WorldCardArt extends StatelessWidget {
         padding: EdgeInsets.all(frame),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(r * 0.7),
-          child: Image.asset('assets/images/${worldCardImages[world]}', fit: BoxFit.cover),
+          child: Image(image: worldCardProvider(world), fit: BoxFit.cover, gaplessPlayback: true),
         ),
       ),
     );

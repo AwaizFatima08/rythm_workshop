@@ -17,8 +17,10 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderStateMixin {
-  late final AnimationController _doors =
-      AnimationController(vsync: this, duration: const Duration(milliseconds: 1600));
+  late final AnimationController _doors = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1600),
+  );
 
   @override
   void initState() {
@@ -37,6 +39,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
       services.levels.load(),
       for (final f in [backgroundImage, 'characters/pip_wave.png', 'characters/pip_idle.png'])
         precacheImage(AssetImage('assets/images/$f'), context),
+      for (final w in worldCardImages.keys) precacheImage(worldCardProvider(w), context),
     ]);
     await minTime;
     if (!mounted) return;
@@ -64,10 +67,12 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                 return LayoutBuilder(
                   builder: (context, c) {
                     final half = c.maxWidth / 2;
-                    return Stack(children: [
-                      Positioned(left: -half * t, top: 0, bottom: 0, width: half, child: const _Door(left: true)),
-                      Positioned(right: -half * t, top: 0, bottom: 0, width: half, child: const _Door(left: false)),
-                    ]);
+                    return Stack(
+                      children: [
+                        Positioned(left: -half * t, top: 0, bottom: 0, width: half, child: const _Door(left: true)),
+                        Positioned(right: -half * t, top: 0, bottom: 0, width: half, child: const _Door(left: false)),
+                      ],
+                    );
                   },
                 );
               },
@@ -102,8 +107,13 @@ class _DoorPainter extends CustomPainter {
     canvas.drawRect(Offset.zero & size, Paint()..color = Palette.wood);
     final planks = size.width / 4;
     for (var i = 1; i < 4; i++) {
-      canvas.drawLine(Offset(planks * i, 0), Offset(planks * i, size.height),
-          Paint()..color = Palette.woodDark..strokeWidth = 4);
+      canvas.drawLine(
+        Offset(planks * i, 0),
+        Offset(planks * i, size.height),
+        Paint()
+          ..color = Palette.woodDark
+          ..strokeWidth = 4,
+      );
     }
     for (final y in [size.height * 0.2, size.height * 0.8]) {
       canvas.drawRect(Rect.fromLTWH(0, y - 14, size.width, 28), Paint()..color = Palette.woodDark);
